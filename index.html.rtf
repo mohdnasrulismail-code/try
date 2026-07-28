@@ -1,0 +1,1384 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww28860\viewh17400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>TVET Interactive Playbook: IoT Solution Development & Sensor Selection (Unit 4)</title>\
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;600;750;800&display=swap" rel="stylesheet">\
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <style>\
+        :root \{\
+            --bg-blueprint: #2d0d18;\
+            --grid-line: rgba(255, 255, 255, 0.05);\
+            --text-main: #fcf6f7;\
+            --accent-yellow: #ffc107;\
+            --accent-orange: #ff851b;\
+            --card-bg: rgba(60, 20, 32, 0.85);\
+            --border-color: #521c29;\
+            \
+            /* Neumorphism Colors (Belacan Red Dark Mode Default) */\
+            --neu-bg: #2d0d18;\
+            --neu-shadow-dark: #17050b;\
+            --neu-shadow-light: #431525;\
+        \}\
+\
+        .light-mode \{\
+            --bg-blueprint: #fdf2f4;\
+            --grid-line: rgba(139, 40, 58, 0.08);\
+            --text-main: #2b0b14;\
+            --accent-yellow: #d97706;\
+            --accent-orange: #ea580c;\
+            --card-bg: #ffffff;\
+            --border-color: #f3c2cd;\
+\
+            /* Neumorphism Colors (Belacan Red Light Mode) */\
+            --neu-bg: #fdf2f4;\
+            --neu-shadow-dark: #e6b8c2;\
+            --neu-shadow-light: #ffffff;\
+        \}\
+\
+        body \{\
+            font-family: 'Inter', sans-serif;\
+            background-color: var(--bg-blueprint);\
+            color: var(--text-main);\
+            transition: background-color 0.5s ease, color 0.5s ease;\
+            scroll-behavior: smooth;\
+            background-image: \
+                linear-gradient(var(--grid-line) 1px, transparent 1px),\
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);\
+            background-size: 30px 30px;\
+            font-size: 17px;\
+        \}\
+\
+        h1, h2, h3, h4, .display-font \{\
+            font-family: 'Space Grotesk', sans-serif;\
+        \}\
+\
+        .text-accent \{ color: var(--accent-yellow); \}\
+        .text-accent-orange \{ color: var(--accent-orange); \}\
+        .bg-accent \{ background-color: var(--accent-yellow); color: #000; \}\
+        .border-accent \{ border-color: var(--accent-yellow); \}\
+\
+        .sticky-nav \{\
+            position: sticky;\
+            top: 0;\
+            z-index: 100;\
+            backdrop-filter: blur(12px);\
+            background-color: rgba(45, 13, 24, 0.9);\
+            border-bottom: 1px solid var(--border-color);\
+        \}\
+        .light-mode .sticky-nav \{\
+            background-color: rgba(253, 242, 244, 0.9);\
+        \}\
+\
+        /* Active Navigation Shortcut Highlight */\
+        .nav-link \{\
+            position: relative;\
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);\
+        \}\
+        .nav-link.active \{\
+            color: var(--accent-yellow) !important;\
+            opacity: 1 !important;\
+            font-weight: 800;\
+            text-shadow: 0 0 10px rgba(255, 193, 7, 0.5);\
+        \}\
+        .nav-link.active::after \{\
+            content: '';\
+            position: absolute;\
+            bottom: -6px;\
+            left: 0;\
+            width: 100%;\
+            height: 3px;\
+            background: linear-gradient(90deg, var(--accent-yellow), var(--accent-orange));\
+            border-radius: 999px;\
+            box-shadow: 0 0 8px var(--accent-yellow);\
+        \}\
+\
+        .progress-container \{\
+            width: 100%;\
+            height: 5px;\
+            position: fixed;\
+            top: 0;\
+            z-index: 150;\
+        \}\
+        .progress-bar \{\
+            height: 5px;\
+            background: var(--accent-yellow);\
+            width: 0%;\
+        \}\
+\
+        .blueprint-card \{\
+            background: var(--card-bg);\
+            border: 1px solid var(--border-color);\
+            backdrop-filter: blur(4px);\
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);\
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;\
+        \}\
+        .blueprint-card:hover \{\
+            transform: translateY(-4px);\
+            border-color: var(--accent-yellow);\
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);\
+        \}\
+\
+        .reveal \{\
+            opacity: 0;\
+            transform: translateY(30px);\
+            transition: all 0.6s cubic-bezier(0.5, 0, 0, 1);\
+        \}\
+        .reveal.active \{\
+            opacity: 1;\
+            transform: translateY(0);\
+        \}\
+\
+        .case-study-box \{\
+            background-color: rgba(0, 0, 0, 0.3);\
+            border-left: 4px solid var(--accent-yellow);\
+            padding: 1.25rem;\
+            margin-bottom: 1.25rem;\
+            border-radius: 0 0.5rem 0.5rem 0;\
+            line-height: 1.6;\
+        \}\
+        .light-mode .case-study-box \{\
+            background-color: rgba(15, 23, 42, 0.05);\
+        \}\
+\
+        .check-item \{ cursor: pointer; transition: all 0.2s; \}\
+        .check-item.done \{ text-decoration: line-through; opacity: 0.5; \}\
+\
+        /* Loader Animation */\
+        .loader \{\
+            border: 4px solid rgba(255, 255, 255, 0.1);\
+            border-left-color: var(--accent-yellow);\
+            border-radius: 50%;\
+            width: 30px;\
+            height: 30px;\
+            animation: spin 1s linear infinite;\
+        \}\
+        @keyframes spin \{ 0% \{ transform: rotate(0deg); \} 100% \{ transform: rotate(360deg); \} \}\
+        \
+        /* AI Output Styling */\
+        #aiOutputContent h3 \{ color: var(--accent-orange); font-weight: bold; margin-top: 1.5rem; margin-bottom: 0.5rem; font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; \}\
+        #aiOutputContent ul \{ list-style-type: none; padding-left: 0; margin-bottom: 1.5rem; \}\
+        #aiOutputContent li \{ margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative; opacity: 0.9; line-height: 1.5; \}\
+        #aiOutputContent li::before \{ content: '\uc0\u8594 '; position: absolute; left: 0; color: var(--accent-orange); font-weight: bold; \}\
+        #aiOutputContent p \{ margin-bottom: 1rem; opacity: 0.8; line-height: 1.6; \}\
+        #aiOutputContent strong \{ font-weight: 600; \}\
+\
+        /* --- Flip Card Styles --- */\
+        .flip-card \{\
+            background-color: transparent;\
+            perspective: 1000px;\
+            height: 320px;\
+            cursor: pointer;\
+        \}\
+        .flip-card-inner \{\
+            position: relative;\
+            width: 100%;\
+            height: 100%;\
+            text-align: center;\
+            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);\
+            transform-style: preserve-3d;\
+        \}\
+        .flip-card:hover .flip-card-inner,\
+        .flip-card.flipped .flip-card-inner \{\
+            transform: rotateY(180deg);\
+        \}\
+        .flip-card-front, .flip-card-back \{\
+            position: absolute;\
+            width: 100%;\
+            height: 100%;\
+            backface-visibility: hidden;\
+            border-radius: 0.75rem;\
+            padding: 1.5rem;\
+            display: flex;\
+            flex-direction: column;\
+            align-items: center;\
+            justify-content: center;\
+        \}\
+        .flip-card-front \{\
+            background: var(--card-bg);\
+            border: 1px solid var(--border-color);\
+            backdrop-filter: blur(4px);\
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\
+        \}\
+        .flip-card-back \{\
+            background: rgba(45, 13, 24, 0.98);\
+            border: 2px solid var(--accent-yellow);\
+            transform: rotateY(180deg);\
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);\
+        \}\
+        .light-mode .flip-card-back \{\
+            background: #ffffff;\
+            border: 2px solid var(--accent-yellow);\
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);\
+        \}\
+\
+        /* --- Draggable Elements & Bubbles --- */\
+        .draggable-bubble \{\
+            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));\
+            color: #000;\
+            padding: 1.25rem 1.75rem;\
+            border-radius: 1rem;\
+            font-weight: 600;\
+            font-size: 1rem;\
+            line-height: 1.5;\
+            box-shadow: 0 10px 25px rgba(255, 165, 0, 0.35);\
+            border: 2px dashed #fff;\
+            cursor: grab;\
+            position: absolute;\
+            user-select: none;\
+        \}\
+        .draggable-bubble:active \{\
+            cursor: grabbing;\
+        \}\
+        .light-mode .draggable-bubble \{\
+            color: #fff;\
+            border: 2px dashed #000;\
+        \}\
+        \
+        .quiz-answer \{\
+            animation: fadeIn 0.5s ease forwards;\
+        \}\
+        @keyframes fadeIn \{ from \{ opacity: 0; transform: translateY(-10px); \} to \{ opacity: 1; transform: translateY(0); \} \}\
+\
+        /* --- Neumorphism Styles --- */\
+        .neumorphic \{\
+            background-color: var(--neu-bg);\
+            box-shadow: 8px 8px 16px var(--neu-shadow-dark),\
+                       -8px -8px 16px var(--neu-shadow-light);\
+            border-radius: 1.25rem;\
+            border: 1px solid rgba(255, 255, 255, 0.05);\
+        \}\
+        .light-mode .neumorphic \{\
+            border: 1px solid rgba(255, 255, 255, 0.5);\
+        \}\
+\
+        .neumorphic-btn \{\
+            background-color: var(--neu-bg);\
+            box-shadow: 5px 5px 10px var(--neu-shadow-dark),\
+                       -5px -5px 10px var(--neu-shadow-light);\
+            border-radius: 0.75rem;\
+            transition: all 0.2s ease-in-out;\
+            color: var(--text-main);\
+            cursor: pointer;\
+            border: 1px solid transparent;\
+        \}\
+        .neumorphic-btn:hover \{\
+            box-shadow: 7px 7px 14px var(--neu-shadow-dark),\
+                       -7px -7px 14px var(--neu-shadow-light);\
+            transform: translateY(-2px);\
+        \}\
+        .neumorphic-btn:active, .neumorphic-btn.selected \{\
+            box-shadow: inset 5px 5px 10px var(--neu-shadow-dark),\
+                       inset -5px -5px 10px var(--neu-shadow-light);\
+            transform: translateY(1px);\
+            color: var(--accent-yellow);\
+            border: 1px solid var(--accent-yellow);\
+        \}\
+\
+        .neumorphic-inset \{\
+            background-color: var(--neu-bg);\
+            box-shadow: inset 6px 6px 12px var(--neu-shadow-dark),\
+                       inset -6px -6px 12px var(--neu-shadow-light);\
+            border-radius: 1rem;\
+        \}\
+\
+        /* Accordion Toggle Styles */\
+        .toggle-content \{\
+            display: grid;\
+            grid-template-rows: 0fr;\
+            transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);\
+        \}\
+        .toggle-content.is-open \{ grid-template-rows: 1fr; \}\
+        .toggle-inner \{ overflow: hidden; \}\
+        \
+        /* Toast Notification */\
+        #toastContainer \{\
+            position: fixed;\
+            top: 20px;\
+            right: 20px;\
+            z-index: 999;\
+        \}\
+\
+        /* --- Sticky Note Styles --- */\
+        .sticky-note \{\
+            position: absolute;\
+            width: 250px;\
+            min-height: 250px;\
+            box-shadow: 4px 4px 15px rgba(0,0,0,0.3);\
+            border-radius: 4px 4px 12px 4px;\
+            z-index: 300;\
+            display: flex;\
+            flex-direction: column;\
+            color: #333;\
+            transition: transform 0.1s;\
+        \}\
+        .sticky-note-header \{\
+            height: 35px;\
+            background: rgba(0,0,0,0.1);\
+            cursor: grab;\
+            display: flex;\
+            justify-content: space-between;\
+            align-items: center;\
+            padding: 0 10px;\
+            border-radius: 4px 4px 0 0;\
+        \}\
+        .sticky-note-header:active \{ cursor: grabbing; \}\
+        .sticky-note-content \{\
+            flex-grow: 1;\
+            outline: none;\
+            padding: 15px;\
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Inter', sans-serif;\
+            font-size: 15px;\
+            line-height: 1.6;\
+            overflow-y: auto;\
+        \}\
+\
+        /* Chatbot Widget Styles */\
+        .chat-widget \{\
+            position: fixed;\
+            bottom: 5.5rem;\
+            right: 2rem;\
+            width: 350px;\
+            max-height: 500px;\
+            background: var(--card-bg);\
+            border: 1px solid var(--border-color);\
+            border-radius: 1rem;\
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);\
+            display: flex;\
+            flex-direction: column;\
+            z-index: 200;\
+            transform: translateY(20px);\
+            opacity: 0;\
+            pointer-events: none;\
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);\
+            backdrop-filter: blur(10px);\
+            overflow: hidden;\
+        \}\
+        .chat-widget.active \{\
+            transform: translateY(0);\
+            opacity: 1;\
+            pointer-events: auto;\
+        \}\
+        .chat-header \{\
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow));\
+            color: #000;\
+            padding: 1rem;\
+            font-weight: bold;\
+            display: flex;\
+            justify-content: space-between;\
+            align-items: center;\
+        \}\
+        .chat-body \{\
+            padding: 1rem;\
+            flex-grow: 1;\
+            overflow-y: auto;\
+            display: flex;\
+            flex-direction: column;\
+            gap: 1rem;\
+            max-height: 280px;\
+        \}\
+        .chat-body::-webkit-scrollbar \{ width: 4px; \}\
+        .chat-body::-webkit-scrollbar-thumb \{ background-color: var(--accent-yellow); border-radius: 4px; \}\
+        \
+        .chat-msg \{\
+            max-width: 85%;\
+            padding: 0.85rem;\
+            border-radius: 0.75rem;\
+            font-size: 0.9rem;\
+            line-height: 1.5;\
+            animation: fadeIn 0.3s ease;\
+        \}\
+        .bot-msg \{\
+            background-color: var(--neu-bg);\
+            color: var(--text-main);\
+            border-bottom-left-radius: 0;\
+            align-self: flex-start;\
+            border: 1px solid var(--border-color);\
+        \}\
+        .user-msg \{\
+            background-color: var(--accent-yellow);\
+            color: #000;\
+            border-bottom-right-radius: 0;\
+            align-self: flex-end;\
+        \}\
+        .chat-options \{\
+            padding: 1rem;\
+            border-top: 1px solid var(--border-color);\
+            background-color: rgba(0,0,0,0.15);\
+            display: flex;\
+            flex-direction: column;\
+            gap: 0.5rem;\
+        \}\
+        .faq-btn \{\
+            background: transparent;\
+            border: 1px solid var(--accent-yellow);\
+            color: var(--accent-yellow);\
+            padding: 0.65rem;\
+            border-radius: 0.5rem;\
+            font-size: 0.85rem;\
+            text-align: left;\
+            cursor: pointer;\
+            transition: all 0.2s;\
+        \}\
+        .faq-btn:hover \{\
+            background: var(--accent-yellow);\
+            color: #000;\
+        \}\
+    </style>\
+</head>\
+<body class="antialiased">\
+\
+    <!-- Scroll Progress Bar -->\
+    <div class="progress-container"><div class="progress-bar" id="myBar"></div></div>\
+\
+    <!-- Toast Notification Container -->\
+    <div id="toastContainer"></div>\
+\
+    <!-- Floating Action Buttons -->\
+    <div class="fixed bottom-8 right-8 z-[200] flex flex-col gap-4">\
+        <!-- Sticky Note FAB -->\
+        <button onclick="spawnStickyNote()" class="p-4 rounded-full bg-pink-400 shadow-2xl hover:scale-110 transition-transform flex items-center justify-center animate-pulse" title="Add Sticky Note">\
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>\
+        </button>\
+        <!-- Chatbot FAB -->\
+        <button onclick="toggleChat()" class="p-4 rounded-full bg-accent shadow-2xl hover:scale-110 transition-transform flex items-center justify-center" title="FAQ Help Assistant">\
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>\
+        </button>\
+        <!-- Theme FAB -->\
+        <button onclick="toggleTheme()" class="p-4 rounded-full bg-[var(--card-bg)] border border-[var(--border-color)] shadow-2xl hover:scale-110 transition-transform flex items-center justify-center" title="Toggle Theme">\
+            <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[var(--text-main)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 000 14 7 7 0 000-14z" /></svg>\
+        </button>\
+    </div>\
+\
+    <!-- FAQ Chatbot Widget -->\
+    <div id="chatWidget" class="chat-widget">\
+        <div class="chat-header">\
+            <span class="flex items-center gap-2">\
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" /></svg>\
+                IoT Teaching Assistant (Unit 4)\
+            </span>\
+            <button onclick="toggleChat()" class="text-black hover:opacity-70 focus:outline-none"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>\
+        </div>\
+        <div id="chatBody" class="chat-body text-base">\
+            <div class="chat-msg bot-msg">Hello TVET Instructor! I'm ready to help you guide Unit 4: **Problem Identification, Value Pyramid & Sensor Identification**. Please pick a discussion topic below.</div>\
+        </div>\
+        <div id="chatOptions" class="chat-options">\
+            <button onclick="askFaq('q1')" class="faq-btn">How to explain the IoT Value Pyramid?</button>\
+            <button onclick="askFaq('q2')" class="faq-btn">Hobby vs industrial sensors difference?</button>\
+            <button onclick="askFaq('q3')" class="faq-btn">Practical activities with limited hardware?</button>\
+            <button onclick="askFaq('q4')" class="faq-btn">How to prevent AI plagiarism in proposals?</button>\
+        </div>\
+    </div>\
+\
+    <!-- Header / Hero -->\
+    <header class="relative min-h-[90vh] flex flex-col justify-center items-center text-center px-6 border-b-4 border-[var(--accent-yellow)] overflow-hidden">\
+        <div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">\
+            <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>\
+        </div>\
+        \
+        <!-- Logo TVETMARA (White Box Background) -->\
+        <div class="mb-8 relative z-10 bg-white px-8 py-3 rounded-2xl shadow-[0_4px_20px_rgba(255,255,255,0.2)] inline-block">\
+            <img src="https://iili.io/BhvdVzF.png" alt="Logo TVETMARA" class="h-12 md:h-16 object-contain" />\
+        </div>\
+        \
+        <!-- Badge Modular TVET -->\
+        <div class="mb-8 relative z-10 bg-white/10 backdrop-blur-md px-6 py-2.5 rounded-2xl border border-white/20 inline-flex items-center gap-3 shadow-xl">\
+            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>\
+            <span class="font-mono text-xs md:text-sm font-bold tracking-widest text-accent uppercase">TVET CMS MODULE: UNIT 4 (16 FTF HOURS)</span>\
+        </div>\
+        \
+        <span class="text-accent uppercase tracking-[0.4em] text-sm font-bold mb-4 relative z-10">Smart Manufacturing & Industrial IoT Practical Training</span>\
+        <h1 class="text-3xl md:text-6xl lg:text-7xl font-extrabold mb-6 display-font tracking-tighter leading-tight relative z-10">\
+            IoT VALUE ADDITION &<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">INDUSTRIAL SENSOR SELECTION</span>\
+        </h1>\
+        <p class="text-lg md:text-2xl font-light opacity-90 max-w-3xl mb-10 relative z-10">\
+            Solving real-world manufacturing problems through the <span class="font-bold text-accent">IoT Value Pyramid</span> model and <span class="font-bold text-accent">Industrial Sensor</span> matching.\
+        </p>\
+        <div class="flex gap-4 justify-center flex-wrap relative z-10">\
+            <a href="#mitos-realiti" class="bg-transparent border border-accent-yellow text-accent px-6 py-3 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-white/10 transition-colors">Unit 4 Diagnostics</a>\
+            <a href="#ai-lab" class="bg-accent text-black px-6 py-3 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-white transition-colors">IoT Proposal Sandbox</a>\
+            <button onclick="downloadApp()" class="bg-white/10 border border-white/20 text-[var(--text-main)] px-6 py-3 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-white/20 transition-colors flex items-center gap-2 backdrop-blur-sm">\
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg> Save Offline Mode\
+            </button>\
+        </div>\
+        \
+        <!-- Workshop Instructor Sticky Note Guidance -->\
+        <p class="text-xs md:text-sm text-[var(--text-main)] opacity-90 mt-8 max-w-2xl mx-auto relative z-10 font-light leading-relaxed border border-white/10 bg-black/40 p-4 rounded-xl backdrop-blur-sm">\
+            <strong class="text-accent-yellow">\uc0\u55357 \u56524  Workshop Instructor Note:</strong> Use the pink button on the right to attach sticky notes or practical evaluation feedback. Save this playbook offline for standalone teaching in workshop environments without active internet connections.\
+        </p>\
+    </header>\
+\
+    <!-- Navigation -->\
+    <nav class="sticky-nav px-6 py-4 flex justify-between items-center transition-colors">\
+        <div class="text-lg md:text-xl font-bold display-font tracking-widest uppercase">Playbook <span class="text-accent">IoT Unit 4</span></div>\
+        <div class="hidden lg:flex space-x-6 text-xs uppercase tracking-[0.2em] font-bold" id="navLinks">\
+            <a href="#mitos-realiti" class="nav-link text-[var(--text-main)] opacity-70 hover:opacity-100 hover:text-accent transition-colors">Myths & Reality</a>\
+            <a href="#garis-panduan" class="nav-link text-[var(--text-main)] opacity-70 hover:opacity-100 hover:text-accent transition-colors">Value Pyramid & Sensors</a>\
+            <a href="#6-elemen" class="nav-link text-[var(--text-main)] opacity-70 hover:opacity-100 hover:text-accent transition-colors">Teaching Flow</a>\
+            <a href="#simulasi" class="nav-link text-[var(--text-main)] opacity-70 hover:opacity-100 hover:text-accent transition-colors">Practical Simulations</a>\
+            <a href="#audit" class="nav-link text-[var(--text-main)] opacity-70 hover:opacity-100 hover:text-accent transition-colors">Proposal Audit</a>\
+            <a href="#ai-lab" class="nav-link text-[var(--text-main)] opacity-70 hover:opacity-100 hover:text-accent transition-colors">AI Proposal Sandbox</a>\
+        </div>\
+    </nav>\
+\
+    <!-- Myths vs Reality Section -->\
+    <section id="mitos-realiti" class="py-20 px-6 max-w-6xl mx-auto relative">\
+        <div class="text-center mb-16 reveal">\
+            <span class="text-accent text-sm font-bold tracking-widest uppercase">Practical Perspective on IoT Instruction</span>\
+            <h2 class="text-3xl md:text-4xl font-bold display-font mt-2 mb-4">Myths, Reality & TVET Instructor Reflections</h2>\
+            <p class="opacity-80 font-light max-w-2xl mx-auto text-base">\
+                Building industrial IoT systems isn't just about plugging wires into hobby boards. Let's correct common misconceptions in teaching Unit 4.\
+            </p>\
+        </div>\
+\
+        <div class="grid lg:grid-cols-3 gap-6 relative z-10">\
+            <!-- Myth 1 -->\
+            <div class="blueprint-card p-8 rounded-xl reveal flex flex-col h-full border-t-4 border-t-red-500">\
+                <div class="text-red-500 font-bold uppercase tracking-wider text-xs mb-2">Myth #1</div>\
+                <h3 class="text-xl font-bold mb-3 display-font">IoT is Just Connecting Cheap Microcontrollers & Sensors</h3>\
+                <p class="text-sm opacity-80 leading-relaxed font-light flex-grow mb-4">The belief that an IoT project is merely buying a DHT11 or LM35 sensor and wiring it to an Arduino board.</p>\
+                <div class="p-4 bg-black/20 rounded-lg border border-l-4 border-l-green-500 border-white/10">\
+                    <strong class="text-accent text-sm block mb-1">Industrial Reality:</strong>\
+                    <p class="text-xs opacity-90 leading-relaxed">Without accurate manufacturing problem identification and Value Pyramid analysis, IoT projects are tech gimmicks. Industry demands high-impact monitoring that reduces costly plant downtime.</p>\
+                </div>\
+            </div>\
+            \
+            <!-- Myth 2 -->\
+            <div class="blueprint-card p-8 rounded-xl reveal flex flex-col h-full border-t-4 border-t-red-500" style="transition-delay: 0.1s;">\
+                <div class="text-red-500 font-bold uppercase tracking-wider text-xs mb-2">Myth #2</div>\
+                <h3 class="text-xl font-bold mb-3 display-font">Any Commercial Sensor Works in a Factory</h3>\
+                <p class="text-sm opacity-80 leading-relaxed font-light flex-grow mb-4">Assuming any off-the-shelf sensor can reliably collect data in dusty, hot, and vibrating manufacturing environments.</p>\
+                <div class="p-4 bg-black/20 rounded-lg border border-l-4 border-l-green-500 border-white/10">\
+                    <strong class="text-accent text-sm block mb-1">Industrial Reality:</strong>\
+                    <p class="text-xs opacity-90 leading-relaxed">Production lines require industrial-grade sensors (IP67/IP68 rating, 4-20mA current loop / RS485 Modbus, heat & vibration resistance) to eliminate data noise.</p>\
+                </div>\
+            </div>\
+\
+            <!-- Myth 3 -->\
+            <div class="blueprint-card p-8 rounded-xl reveal flex flex-col h-full border-t-4 border-t-red-500" style="transition-delay: 0.2s;">\
+                <div class="text-red-500 font-bold uppercase tracking-wider text-xs mb-2">Myth #3</div>\
+                <h3 class="text-xl font-bold mb-3 display-font">Trainees Must Memorize Hundreds of Sensor Serial Numbers</h3>\
+                <p class="text-sm opacity-80 leading-relaxed font-light flex-grow mb-4">Assuming trainees must memorize every datasheet spec before designing an IoT solution.</p>\
+                <div class="p-4 bg-black/20 rounded-lg border border-l-4 border-l-green-500 border-white/10">\
+                    <strong class="text-accent text-sm block mb-1">Industrial Reality:</strong>\
+                    <p class="text-xs opacity-90 leading-relaxed">Trainees only need to master the Sensor Selection Matrix based on physical parameters (Temperature, Vibration, Flow, Pressure) and signal acquisition methods aligned with use cases.</p>\
+                </div>\
+            </div>\
+        </div>\
+        \
+        <!-- Interactive Quiz -->\
+        <div class="mt-16 max-w-3xl mx-auto neumorphic p-8 md:p-12 reveal relative z-10">\
+            <h3 class="text-lg md:text-xl font-bold text-accent mb-4 flex items-center gap-3">\
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> \
+                Factory Scenario Understanding Diagnostic (Unit 4)\
+            </h3>\
+            <p class="text-base leading-relaxed mb-6 font-medium">\
+                "A factory experiences sudden electric motor breakdowns that halt the production line for 4 hours. A trainee suggests mounting a standard ambient room temperature sensor on the workshop ceiling to monitor the motor. Is this the correct sensor selection and solution design?"\
+            </p>\
+            <div class="flex flex-col md:flex-row gap-4">\
+                <button onclick="handleQuiz('quiz1', false, 'Incorrect! An ambient ceiling sensor cannot detect direct bearing heat spikes or abnormal mechanical vibration on the motor housing.', this)" class="neumorphic-btn flex-1 py-4 px-6 font-bold text-sm">Yes, Temperature Monitoring Exists</button>\
+                <button onclick="handleQuiz('quiz1', true, 'Spot on! Electric motors require industrial piezoelectric vibration sensors or direct-contact temperature probes (PT100/Thermocouple) mounted directly on the bearing housing for predictive maintenance.', this)" class="neumorphic-btn flex-1 py-4 px-6 font-bold text-sm">No, Sensor Selection Misaligned</button>\
+            </div>\
+            <div id="quiz1-feedback" class="hidden mt-6 p-6 rounded-xl text-sm neumorphic-inset"><div id="quiz1-title"></div><div id="quiz1-desc" class="opacity-90 leading-relaxed font-light"></div></div>\
+        </div>\
+    </section>\
+\
+    <!-- Value Pyramid & Sensor Guidelines Section -->\
+    <section id="garis-panduan" class="py-20 px-6 border-t border-dashed border-gray-700 relative">\
+        <div class="max-w-6xl mx-auto">\
+            <div class="text-center mb-16 reveal">\
+                <span class="text-accent text-sm font-bold tracking-widest uppercase">Core Unit 4 Concepts</span>\
+                <h2 class="text-3xl md:text-4xl font-bold display-font mt-2 mb-4">IoT Value Pyramid & Industrial Sensing Anatomy</h2>\
+                <p class="opacity-80 font-light max-w-3xl mx-auto text-base">\
+                    Mastering two foundational pillars of IoT system design: Translating physical factory pain points into business value strata, and selecting the right digital sensory organs (sensors).\
+                </p>\
+            </div>\
+\
+            <div class="grid lg:grid-cols-2 gap-10 reveal">\
+                <!-- Concept 1 -->\
+                <div class="blueprint-card p-8 rounded-2xl shadow-xl flex flex-col h-full border-t-4 border-t-accent-orange">\
+                    <h3 class="text-xl md:text-2xl font-bold mb-4 flex items-center gap-3">\
+                        <span class="w-10 h-10 rounded-full bg-accent-orange/20 text-accent-orange flex items-center justify-center text-lg font-bold">1</span>\
+                        IoT Value Pyramid Model\
+                    </h3>\
+                    <p class="text-sm font-light opacity-90 mb-6 leading-relaxed">\
+                        This model guides trainees to elevate projects beyond raw data collection toward business value creation and factory ROI.\
+                    </p>\
+                    \
+                    <div class="space-y-4">\
+                        <div class="p-4 bg-black/20 rounded-lg border-l-4 border-red-500">\
+                            <h4 class="font-bold text-sm text-red-400 mb-1">Level 1: Raw Data Acquisition</h4>\
+                            <p class="text-xs opacity-80 leading-relaxed">Reading basic sensor signals (e.g., Voltage, Current, Temperature values) without operational context.</p>\
+                        </div>\
+                        <div class="p-4 bg-black/20 rounded-lg border-l-4 border-accent-orange">\
+                            <h4 class="font-bold text-sm text-accent mb-1">Level 2: Monitoring & Alarm Info</h4>\
+                            <p class="text-xs opacity-80 leading-relaxed">Generating graphical dashboard alerts when parameters breach thresholds (e.g., Motor Temp &gt; 80\'b0C).</p>\
+                        </div>\
+                        <div class="p-4 bg-black/20 rounded-lg border-l-4 border-accent-yellow">\
+                            <h4 class="font-bold text-sm text-accent-yellow mb-1">Level 3: Predictive Insights</h4>\
+                            <p class="text-xs opacity-80 leading-relaxed">Analyzing failure trends to predict machine breakdowns days before occurrence (Predictive Maintenance).</p>\
+                        </div>\
+                        <div class="p-4 bg-black/20 rounded-lg border-l-4 border-emerald-500">\
+                            <h4 class="font-bold text-sm text-emerald-400 mb-1">Level 4: Business Value & Autonomy</h4>\
+                            <p class="text-xs opacity-80 leading-relaxed">Reducing overall maintenance overhead by 30% and eliminating costly unscheduled plant downtime.</p>\
+                        </div>\
+                    </div>\
+                </div>\
+\
+                <!-- Concept 2 -->\
+                <div class="blueprint-card p-8 rounded-2xl shadow-xl flex flex-col h-full border-t-4 border-t-accent-yellow">\
+                    <h3 class="text-xl md:text-2xl font-bold mb-4 flex items-center gap-3">\
+                        <span class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center text-lg font-bold">2</span>\
+                        Industrial Sensor Taxonomy & Selection\
+                    </h3>\
+                    <p class="text-sm font-light opacity-90 mb-4 leading-relaxed">\
+                        Sensors act as receptor organs in IoT architectures. Selection must account for physical phenomena, measurement range, and environmental conditions.\
+                    </p>\
+                    \
+                    <div class="space-y-4">\
+                        <div class="p-4 bg-black/20 rounded-lg">\
+                            <h4 class="font-bold text-sm text-accent-yellow mb-2 flex items-center gap-2">\
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>\
+                                Physical & Thermal Sensors (Temperature / Pressure)\
+                            </h4>\
+                            <p class="text-xs opacity-85 leading-relaxed">K-Type Thermocouples, PT100 RTD probes, and Piezoresistive Pressure Transducers for high-temperature and pressurized fluid lines.</p>\
+                        </div>\
+                        <div class="p-4 bg-black/20 rounded-lg">\
+                            <h4 class="font-bold text-sm text-accent-yellow mb-2 flex items-center gap-2">\
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>\
+                                Dynamic & Vibration Sensors (Vibration / Flow)\
+                            </h4>\
+                            <p class="text-xs opacity-85 leading-relaxed">Piezoelectric Accelerometers for bearing wear analysis, alongside Ultrasonic / Electromagnetic Flow Meters for chemical and fluid handling.</p>\
+                        </div>\
+                        <div class="p-4 bg-black/20 rounded-lg">\
+                            <h4 class="font-bold text-sm text-accent-yellow mb-2 flex items-center gap-2">\
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>\
+                                Signal Interfaces & Protocols\
+                            </h4>\
+                            <p class="text-xs opacity-85 leading-relaxed">Signal conditioning for Analog (0-10V, 4-20mA Current Loop) and Industrial Digital Communication (RS485 Modbus RTU, I2C, SPI) to IoT Gateways.</p>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- 6 Core Active Teaching Steps -->\
+    <section id="6-elemen" class="py-20 px-6 max-w-6xl mx-auto border-t border-dashed border-gray-600 mb-12 relative">\
+        <div class="text-center mb-12 reveal">\
+            <span class="text-accent text-sm font-bold tracking-widest uppercase">Unit 4 Module Pedagogical Structure</span>\
+            <h2 class="text-3xl md:text-5xl font-bold display-font mt-2">6-Step Active Teaching Flow (16 FTF Hours)</h2>\
+        </div>\
+\
+        <!-- Draggable Tip Bubble inside Section -->\
+        <div class="absolute right-4 lg:right-10 top-32 z-[90] max-w-[280px] hidden lg:block draggable-bubble" style="top: 150px; left: 80%;">\
+            <div class="flex justify-between items-start mb-2"><span class="text-sm font-bold block">\uc0\u55357 \u56481  Instructor Tip:</span><span class="opacity-50 text-xs ml-2" title="Drag">\u10021 </span></div>\
+            <p class="text-xs font-normal">Use the <strong>H5P Hotspot Interactive</strong> activity in Sub-topic 2 to test sensor placement skills without hardware reliance!</p>\
+        </div>\
+\
+        <div class="bg-black/30 border-l-4 border-accent-yellow p-8 rounded-xl max-w-5xl mx-auto mb-12 reveal text-left shadow-lg">\
+            <h3 class="font-bold text-xl mb-4 text-white">Unit 4 Time Allocation Rationale</h3>\
+            <p class="text-sm md:text-base font-light opacity-90 leading-relaxed text-[var(--text-main)]">\
+                Unit 4 comprises two core sub-topics: <strong>(1) Problem Identification & Value Pyramid</strong> and <strong>(2) Sensor Identification & Hands-on IoT</strong>. Each sub-topic features a trigger video (8 min), theory & practical application (70 min), formative assessment quiz (20 min), exit ticket (10 min), summary (7 min), and concept proposal/checklist writing assignment (12 min).\
+            </p>\
+        </div>\
+\
+        <!-- Flip Cards Grid for 6 Steps -->\
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal relative z-10">\
+            <!-- Step 1 -->\
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">\
+                <div class="flip-card-inner">\
+                    <div class="flip-card-front">\
+                        <div class="w-14 h-14 rounded-full border-2 border-accent-yellow flex items-center justify-center text-xl font-bold mb-4">1</div>\
+                        <h4 class="font-bold text-base mb-2 text-accent">Industrial Video Trigger (8 min)</h4>\
+                        <span class="text-[10px] uppercase tracking-widest opacity-70 block">Step 1: Orientation</span>\
+                    </div>\
+                    <div class="flip-card-back">\
+                        <h4 class="font-bold text-sm mb-3 text-accent uppercase">Industrial Video Trigger</h4>\
+                        <p class="text-xs opacity-90 leading-relaxed text-left">Showcasing real-world industrial cases demonstrating plant downtime reduction through IoT monitoring systems and industrial sensor applications.</p>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <!-- Step 2 -->\
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">\
+                <div class="flip-card-inner">\
+                    <div class="flip-card-front">\
+                        <div class="w-14 h-14 rounded-full border-2 border-accent-yellow flex items-center justify-center text-xl font-bold mb-4">2</div>\
+                        <h4 class="font-bold text-base mb-2 text-accent">Jigsaw Theory & Application (70 min)</h4>\
+                        <span class="text-[10px] uppercase tracking-widest opacity-70 block">Step 2: Core Learning</span>\
+                    </div>\
+                    <div class="flip-card-back">\
+                        <h4 class="font-bold text-sm mb-3 text-accent uppercase">Jigsaw Theory & Application</h4>\
+                        <p class="text-xs opacity-90 leading-relaxed text-left">Trainees analyze manufacturing problems, map issues using the Value Pyramid Model, and conduct interactive peer Jigsaw case analysis discussions.</p>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <!-- Step 3 -->\
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">\
+                <div class="flip-card-inner">\
+                    <div class="flip-card-front">\
+                        <div class="w-14 h-14 rounded-full border-2 border-accent-yellow flex items-center justify-center text-xl font-bold mb-4">3</div>\
+                        <h4 class="font-bold text-base mb-2 text-accent">H5P Hotspot Sensor Lab (70 min)</h4>\
+                        <span class="text-[10px] uppercase tracking-widest opacity-70 block">Step 3: Hands-On Activity</span>\
+                    </div>\
+                    <div class="flip-card-back">\
+                        <h4 class="font-bold text-sm mb-3 text-accent uppercase">H5P Hotspot Sensor Lab</h4>\
+                        <p class="text-xs opacity-90 leading-relaxed text-left">Trainees evaluate sensor selection matrices for IoT monitoring systems using visual H5P Hotspot activity interactions and signal selection simulations.</p>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <!-- Step 4 -->\
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">\
+                <div class="flip-card-inner">\
+                    <div class="flip-card-front">\
+                        <div class="w-14 h-14 rounded-full border-2 border-accent-yellow flex items-center justify-center text-xl font-bold mb-4">4</div>\
+                        <h4 class="font-bold text-base mb-2 text-accent">Formative Quiz (20 min)</h4>\
+                        <span class="text-[10px] uppercase tracking-widest opacity-70 block">Step 4: Assessment</span>\
+                    </div>\
+                    <div class="flip-card-back">\
+                        <h4 class="font-bold text-sm mb-3 text-accent uppercase">Formative Quiz</h4>\
+                        <p class="text-xs opacity-90 leading-relaxed text-left">Trainees complete quick formative quizzes testing comprehension of Value Pyramid layers, sensor operating ranges, and data acquisition methods.</p>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <!-- Step 5 -->\
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">\
+                <div class="flip-card-inner">\
+                    <div class="flip-card-front">\
+                        <div class="w-14 h-14 rounded-full border-2 border-accent-yellow flex items-center justify-center text-xl font-bold mb-4">5</div>\
+                        <h4 class="font-bold text-base mb-2 text-accent">Diagnostic Exit Ticket (10 min)</h4>\
+                        <span class="text-[10px] uppercase tracking-widest opacity-70 block">Step 5: Quick Check</span>\
+                    </div>\
+                    <div class="flip-card-back">\
+                        <h4 class="font-bold text-sm mb-3 text-accent uppercase">Diagnostic Exit Ticket</h4>\
+                        <p class="text-xs opacity-90 leading-relaxed text-left">Trainees state 1 factory manufacturing issue and 1 matched physical sensor type for machine condition monitoring before leaving the class.</p>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <!-- Step 6 -->\
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">\
+                <div class="flip-card-inner">\
+                    <div class="flip-card-front">\
+                        <div class="w-14 h-14 rounded-full bg-accent text-black flex items-center justify-center text-xl font-bold mb-4">6</div>\
+                        <h4 class="font-bold text-base mb-2 text-accent">Concept Proposal & Checklist (12 min)</h4>\
+                        <span class="text-[10px] uppercase tracking-widest opacity-90 text-white block">Step 6: Output Assignment</span>\
+                    </div>\
+                    <div class="flip-card-back" style="background: var(--accent-orange); border-color: #fff;">\
+                        <h4 class="font-bold text-sm mb-3 text-black uppercase">Proposal & Checklist</h4>\
+                        <p class="text-xs text-black font-semibold leading-relaxed text-left">Trainees draft a concise IoT Concept Proposal and a simple sensor selection checklist tailored to their workshop training project.</p>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- Practical Simulations Section -->\
+    <section id="simulasi" class="py-20 px-6 max-w-6xl mx-auto relative border-t border-dashed border-gray-600">\
+        <div class="text-center mb-16 reveal">\
+            <h2 class="text-3xl md:text-4xl font-bold display-font mb-4">Simulation Comparison: Standard vs Expert Approach</h2>\
+            <p class="opacity-70 text-sm md:text-base max-w-2xl mx-auto">See the contrast between conventional teaching and TVET practical methods rooted in industrial use cases.</p>\
+        </div>\
+\
+        <div class="space-y-6 max-w-5xl mx-auto">\
+            <!-- Simulation 1 -->\
+            <div class="blueprint-card rounded-xl reveal overflow-hidden">\
+                <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none hover:bg-black/10 transition-colors group" onclick="toggleSimulasi(this)">\
+                    <div>\
+                        <h3 class="text-lg md:text-xl font-bold display-font border-l-4 border-accent-yellow pl-4 group-hover:text-accent transition-colors">Simulation 1: Plant Problem Identification</h3>\
+                        <span class="text-xs font-light opacity-85 block mt-2 pl-5">Scoping & IoT Project Requirements</span>\
+                    </div>\
+                    <div class="text-accent transform transition-transform duration-300 icon-arrow ml-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></div>\
+                </button>\
+                <div class="toggle-content"><div class="toggle-inner"><div class="p-6 pt-0 border-t border-white/10 mt-2 text-sm">\
+                    <div class="grid md:grid-cols-2 gap-6 mt-4">\
+                        <div class="bg-red-500/10 p-5 rounded-lg border border-red-500/30">\
+                            <h4 class="font-bold text-red-400 mb-2">\uc0\u10060  Standard Approach (Isolated Technical Focus)</h4>\
+                            <p class="text-xs leading-relaxed opacity-90 mb-3">"Ask trainees to build a temperature circuit without discussing machine purpose or factory position."</p>\
+                            <span class="text-[10px] bg-red-900/50 text-red-200 px-2 py-1 rounded font-bold uppercase tracking-wider block text-center">Fails Value Creation \'97 Trainees miss project ROI</span>\
+                        </div>\
+                        <div class="bg-green-500/10 p-5 rounded-lg border border-green-500/30">\
+                            <h4 class="font-bold text-green-400 mb-2">\uc0\u9989  Expert Approach (Value Pyramid Model)</h4>\
+                            <p class="text-xs leading-relaxed opacity-90 mb-3">Instructor presents scenario "Air Compressor Overheating" -> Trainees calculate downtime loss, define business value, and design early warning alerts.</p>\
+                            <span class="text-[10px] bg-green-900/50 text-green-200 px-2 py-1 rounded font-bold uppercase tracking-wider block text-center">High Impact \'97 Solves real industrial pain point</span>\
+                        </div>\
+                    </div>\
+                </div></div></div>\
+            </div>\
+\
+            <!-- Simulation 2 -->\
+            <div class="blueprint-card rounded-xl reveal overflow-hidden">\
+                <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none hover:bg-black/10 transition-colors group" onclick="toggleSimulasi(this)">\
+                    <div>\
+                        <h3 class="text-lg md:text-xl font-bold display-font border-l-4 border-accent-yellow pl-4 group-hover:text-accent transition-colors">Simulation 2: Sensor Selection (Vibration & Thermal)</h3>\
+                        <span class="text-xs font-light opacity-85 block mt-2 pl-5">Matching Physical Parameters vs Sensor Specifications</span>\
+                    </div>\
+                    <div class="text-accent transform transition-transform duration-300 icon-arrow ml-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></div>\
+                </button>\
+                <div class="toggle-content"><div class="toggle-inner"><div class="p-6 pt-0 border-t border-white/10 mt-2 text-sm">\
+                    <div class="grid md:grid-cols-2 gap-6 mt-4">\
+                        <div class="bg-red-500/10 p-5 rounded-lg border border-red-500/30">\
+                            <h4 class="font-bold text-red-400 mb-2">\uc0\u10060  Standard Approach (Plastic Hobby Sensors)</h4>\
+                            <p class="text-xs leading-relaxed opacity-90 mb-3">Using DHT11/LM35 sensors on high-temperature, oily engine blocks during practical labs.</p>\
+                            <span class="text-[10px] bg-red-900/50 text-red-200 px-2 py-1 rounded font-bold uppercase tracking-wider block text-center">Irrelevant \'97 Sensors break down under harsh conditions</span>\
+                        </div>\
+                        <div class="bg-green-500/10 p-5 rounded-lg border border-green-500/30">\
+                            <h4 class="font-bold text-green-400 mb-2">\uc0\u9989  Expert Approach (Industrial Sensor Matrix)</h4>\
+                            <p class="text-xs leading-relaxed opacity-90 mb-3">Guide trainees to evaluate IP Ratings, operating range (-40\'b0C to 150\'b0C), and select stainless steel PT100 probe or Piezoelectric Accelerometers.</p>\
+                            <span class="text-[10px] bg-green-900/50 text-green-200 px-2 py-1 rounded font-bold uppercase tracking-wider block text-center">Industry Standard \'97 Prepares trainees for workforce</span>\
+                        </div>\
+                    </div>\
+                </div></div></div>\
+            </div>\
+\
+            <!-- Simulation 3 -->\
+            <div class="blueprint-card rounded-xl reveal overflow-hidden">\
+                <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none hover:bg-black/10 transition-colors group" onclick="toggleSimulasi(this)">\
+                    <div>\
+                        <h3 class="text-lg md:text-xl font-bold display-font border-l-4 border-accent-yellow pl-4 group-hover:text-accent transition-colors">Simulation 3: Signal Data Acquisition</h3>\
+                        <span class="text-xs font-light opacity-85 block mt-2 pl-5">Conditioning Analog & Digital Signals</span>\
+                    </div>\
+                    <div class="text-accent transform transition-transform duration-300 icon-arrow ml-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></div>\
+                </button>\
+                <div class="toggle-content"><div class="toggle-inner"><div class="p-6 pt-0 border-t border-white/10 mt-2 text-sm">\
+                    <div class="grid md:grid-cols-2 gap-6 mt-4">\
+                        <div class="bg-red-500/10 p-5 rounded-lg border border-red-500/30">\
+                            <h4 class="font-bold text-red-400 mb-2">\uc0\u10060  Standard Approach (Direct 0-5V Wiring)</h4>\
+                            <p class="text-xs leading-relaxed opacity-90 mb-3">Ignoring voltage drop and electromagnetic noise along long cable runs across the factory floor.</p>\
+                            <span class="text-[10px] bg-red-900/50 text-red-200 px-2 py-1 rounded font-bold uppercase tracking-wider block text-center">High Data Errors \'97 Signal distorted by heavy machinery</span>\
+                        </div>\
+                        <div class="bg-green-500/10 p-5 rounded-lg border border-green-500/30">\
+                            <h4 class="font-bold text-green-400 mb-2">\uc0\u9989  Expert Approach (4-20mA Current Loop / RS485 Modbus)</h4>\
+                            <p class="text-xs leading-relaxed opacity-90 mb-3">Train trainees to process 4-20mA Current Loop or RS485 Serial Modbus for long-distance data transmission without signal degradation.</p>\
+                            <span class="text-[10px] bg-green-900/50 text-green-200 px-2 py-1 rounded font-bold uppercase tracking-wider block text-center">Industrial Immunity \'97 Reliable data accuracy</span>\
+                        </div>\
+                    </div>\
+                </div></div></div>\
+            </div>\
+\
+            <!-- Simulation 4 -->\
+            <div class="blueprint-card rounded-xl reveal overflow-hidden">\
+                <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none hover:bg-black/10 transition-colors group" onclick="toggleSimulasi(this)">\
+                    <div>\
+                        <h3 class="text-lg md:text-xl font-bold display-font border-l-4 border-accent-yellow pl-4 group-hover:text-accent transition-colors">Simulation 4: IoT Concept Proposal Writing</h3>\
+                        <span class="text-xs font-light opacity-85 block mt-2 pl-5">Proposal Structure & Practical Checklist</span>\
+                    </div>\
+                    <div class="text-accent transform transition-transform duration-300 icon-arrow ml-4 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></div>\
+                </button>\
+                <div class="toggle-content"><div class="toggle-inner"><div class="p-6 pt-0 border-t border-white/10 mt-2 text-sm">\
+                    <div class="grid md:grid-cols-2 gap-6 mt-4">\
+                        <div class="bg-red-500/10 p-5 rounded-lg border border-red-500/30">\
+                            <h4 class="font-bold text-red-400 mb-2">\uc0\u10060  Standard Approach (AI Copy-Pasted Reports)</h4>\
+                            <p class="text-xs leading-relaxed opacity-90 mb-3">Trainees copy generic project descriptions off the web/AI without providing physical hardware checklists.</p>\
+                            <span class="text-[10px] bg-red-900/50 text-red-200 px-2 py-1 rounded font-bold uppercase tracking-wider block text-center">Plagiarized & Generic \'97 Lacks personal technical evaluation</span>\
+                        </div>\
+                        <div class="bg-green-500/10 p-5 rounded-lg border border-green-500/30">\
+                            <h4 class="font-bold text-green-400 mb-2">\uc0\u9989  Expert Approach (Concise Proposal & Practical Checklist)</h4>\
+                            <p class="text-xs leading-relaxed opacity-90 mb-3">Trainees include an annotated Sensor Selection Checklist and protocol justifications mapped to actual TVET workshop layouts.</p>\
+                            <span class="text-[10px] bg-green-900/50 text-green-200 px-2 py-1 rounded font-bold uppercase tracking-wider block text-center">Authentic & Practical \'97 Ready for practical execution</span>\
+                        </div>\
+                    </div>\
+                </div></div></div>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- Practical Tips Section -->\
+    <section id="tips" class="py-20 px-6 max-w-6xl mx-auto border-t border-dashed border-gray-600">\
+        <div class="text-center mb-16 reveal">\
+            <span class="text-accent text-sm font-bold tracking-widest uppercase">Workshop Instructor Hacks</span>\
+            <h2 class="text-3xl md:text-4xl font-bold display-font mt-2 mb-4">Tips for Unit 4 Practical Sessional Setup</h2>\
+            <p class="opacity-70 text-sm md:text-base max-w-2xl mx-auto">Quick tips to ensure trainees master sensor selection and the value pyramid efficiently.</p>\
+        </div>\
+\
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">\
+            <div class="blueprint-card p-6 rounded-xl border-t-4 border-t-accent-yellow">\
+                <div class="text-3xl mb-4">\uc0\u55356 \u57324 </div>\
+                <h3 class="text-base font-bold mb-2 display-font">Tip #1: Real Problem Simulation</h3>\
+                <p class="text-xs opacity-80 leading-relaxed">Bring actual breakdown scenarios from the TVET workshop (e.g. lathe machine vibration) as the lesson starter case.</p>\
+            </div>\
+            <div class="blueprint-card p-6 rounded-xl border-t-4 border-t-accent-orange">\
+                <div class="text-3xl mb-4">\uc0\u55357 \u56522 </div>\
+                <h3 class="text-base font-bold mb-2 display-font">Tip #2: Sensor Matrix Map</h3>\
+                <p class="text-xs opacity-80 leading-relaxed">Provide a straightforward mapping table: Physical Parameter \uc0\u10132  Range \u10132  Signal Protocol \u10132  Sensor Recommendation.</p>\
+            </div>\
+            <div class="blueprint-card p-6 rounded-xl border-t-4 border-t-green-500">\
+                <div class="text-3xl mb-4">\uc0\u55356 \u57263 </div>\
+                <h3 class="text-base font-bold mb-2 display-font">Tip #3: Interactive H5P Hotspots</h3>\
+                <p class="text-xs opacity-80 leading-relaxed">Leverage H5P Hotspot activities on local tablets/PC to test sensor placement accuracy on machine diagrams.</p>\
+            </div>\
+            <div class="blueprint-card p-6 rounded-xl border-t-4 border-t-blue-500">\
+                <div class="text-3xl mb-4">\uc0\u55357 \u56541 </div>\
+                <h3 class="text-base font-bold mb-2 display-font">Tip #4: 1-to-1 Exit Ticket</h3>\
+                <p class="text-xs opacity-80 leading-relaxed">Use a 10-minute format: 1 Factory Issue + 1 Matched Sensor to verify individual student comprehension before class ends.</p>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- Proposal Audit Section -->\
+    <section id="audit" class="py-20 px-6 bg-black/30">\
+        <div class="max-w-4xl mx-auto reveal">\
+            <div class="flex flex-col md:flex-row items-center gap-6 mb-10 text-center md:text-left">\
+                <div class="text-accent"><svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>\
+                <div>\
+                    <h2 class="text-2xl md:text-3xl font-bold display-font mb-2">Concept Proposal Audit Checklist</h2>\
+                    <p class="text-sm opacity-70">Use this checklist to evaluate the quality of trainees' IoT solution proposals and sensor choices.</p>\
+                </div>\
+            </div>\
+            <div class="blueprint-card p-8 rounded-2xl shadow-xl">\
+                <ul class="space-y-4 font-mono text-xs md:text-sm" id="checklist">\
+                    <li class="check-item flex items-center gap-4 p-4 hover:bg-white/5 rounded-lg border border-transparent hover:border-white/10" onclick="this.classList.toggle('done')">\
+                        <div class="w-6 h-6 border-2 border-accent-yellow rounded flex items-center justify-center shrink-0"></div>\
+                        <span>Is the manufacturing problem specifically defined in terms of factory downtime or production loss?</span>\
+                    </li>\
+                    <li class="check-item flex items-center gap-4 p-4 hover:bg-white/5 rounded-lg border border-transparent hover:border-white/10" onclick="this.classList.toggle('done')">\
+                        <div class="w-6 h-6 border-2 border-accent-yellow rounded flex items-center justify-center shrink-0"></div>\
+                        <span>Does the proposed solution reach at least Level 3 (Predictive Insights) on the IoT Value Pyramid?</span>\
+                    </li>\
+                    <li class="check-item flex items-center gap-4 p-4 hover:bg-white/5 rounded-lg border border-transparent hover:border-white/10" onclick="this.classList.toggle('done')">\
+                        <div class="w-6 h-6 border-2 border-accent-yellow rounded flex items-center justify-center shrink-0"></div>\
+                        <span>Is the sensor type matched with the correct physical parameter range and environmental protection (IP Rating)?</span>\
+                    </li>\
+                    <li class="check-item flex items-center gap-4 p-4 hover:bg-white/5 rounded-lg border border-transparent hover:border-white/10" onclick="this.classList.toggle('done')">\
+                        <div class="w-6 h-6 border-2 border-accent-yellow rounded flex items-center justify-center shrink-0"></div>\
+                        <span>Is the data acquisition method (4-20mA, RS485 Modbus, Digital/Analog) justified against industrial noise?</span>\
+                    </li>\
+                    <li class="check-item flex items-center gap-4 p-4 hover:bg-white/5 rounded-lg border border-transparent hover:border-white/10" onclick="this.classList.toggle('done')">\
+                        <div class="w-6 h-6 border-2 border-accent-yellow rounded flex items-center justify-center shrink-0"></div>\
+                        <span>Is the proposal accompanied by a complete 12-minute Sensor Selection Checklist?</span>\
+                    </li>\
+                </ul>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- AI Lab Sandbox -->\
+    <section id="ai-lab" class="py-20 px-6 bg-[rgba(45,13,24,0.95)] border-y-4 border-accent-yellow relative overflow-hidden">\
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: linear-gradient(var(--accent-yellow) 1px, transparent 1px), linear-gradient(90deg, var(--accent-yellow) 1px, transparent 1px); background-size: 50px 50px;"></div>\
+        <div class="max-w-5xl mx-auto relative z-10 reveal">\
+            <div class="text-center mb-12">\
+                <span class="inline-flex items-center gap-2 bg-accent/20 text-accent px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-6"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg> IoT Proposal & Sensor Generator (Unit 4)</span>\
+                <h2 class="text-3xl md:text-5xl font-bold display-font mb-4">TVET Instructor AI Sandbox</h2>\
+                <p class="opacity-80 font-light max-w-2xl mx-auto text-sm md:text-base">\
+                    Enter your manufacturing application / industrial problem topic below. Our engine will generate an IoT Concept Proposal Draft, Value Pyramid Mapping, and Sensor Selection Checklist.\
+                </p>\
+            </div>\
+\
+            <div class="blueprint-card p-6 md:p-10 rounded-2xl shadow-2xl border-2 border-accent-yellow bg-black/40 backdrop-blur-xl">\
+                <div class="grid md:grid-cols-3 gap-6 mb-8">\
+                    <div class="md:col-span-2">\
+                        <label for="topicInput" class="block text-xs uppercase tracking-widest font-bold opacity-70 mb-3 text-white">Manufacturing Issue / Monitoring System (e.g. Air Compressor Motor Overheat Monitoring)</label>\
+                        <input type="text" id="topicInput" placeholder="Enter plant problem topic..." class="w-full bg-[var(--bg-blueprint)] border border-[var(--border-color)] text-[var(--text-main)] px-4 py-3.5 rounded-lg outline-none focus:border-[var(--accent-yellow)] transition-colors font-mono text-sm">\
+                    </div>\
+                    <div>\
+                        <label for="domainSelect" class="block text-xs uppercase tracking-widest font-bold opacity-70 mb-3 text-white">Target Training Domain</label>\
+                        <select id="domainSelect" class="w-full bg-[var(--bg-blueprint)] border border-[var(--border-color)] text-[var(--text-main)] px-4 py-3.5 rounded-lg outline-none focus:border-[var(--accent-yellow)] transition-colors font-mono text-sm">\
+                            <option value="Problem Identification & Value Pyramid">Value Pyramid & ROI</option>\
+                            <option value="Industrial Sensor Selection & Signals">Sensor Selection & Signals</option>\
+                            <option value="Complete IoT Concept Proposal">Complete IoT Concept Proposal</option>\
+                        </select>\
+                    </div>\
+                </div>\
+                \
+                <div class="text-center">\
+                    <button id="btnGenerate" onclick="generatePairing()" class="bg-accent text-black hover:bg-white px-10 py-4 rounded-full font-bold uppercase tracking-widest transition-all transform hover:scale-105 flex items-center justify-center mx-auto gap-2 w-full md:w-auto text-sm">\
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg> \
+                        Generate Concept Proposal & Sensor Checklist\
+                    </button>\
+                </div>\
+\
+                <div id="aiError" class="hidden mt-8 bg-red-500/20 border border-red-500 text-red-200 p-5 rounded-lg text-sm text-center">Automatic generation error. Please try again.</div>\
+                <div id="aiLoading" class="hidden mt-8 flex flex-col items-center justify-center py-6"><div class="loader mb-4"></div><p class="text-accent text-xs font-mono animate-pulse">Analyzing Value Pyramid hierarchy & Industrial Sensor Matrix...</p></div>\
+\
+                <div id="aiOutput" class="hidden mt-10 border-t border-dashed border-white/20 pt-8">\
+                    <div class="flex items-center justify-between mb-6 flex-wrap gap-4">\
+                        <h3 class="text-xl font-bold display-font text-white">IoT Concept Proposal Draft (Unit 4 Output)</h3>\
+                        <button id="copyBtn" onclick="copyAIOutput()" class="text-xs bg-black/40 hover:bg-white/20 px-4 py-2.5 rounded-lg border border-white/10 flex items-center gap-2 font-bold text-white shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg> Copy Blueprint</button>\
+                    </div>\
+                    <div id="aiOutputContent" class="font-mono p-6 rounded-xl text-left overflow-x-auto bg-[var(--card-bg)] text-[var(--text-main)] border border-[var(--border-color)] text-sm leading-relaxed"></div>\
+                </div>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- References Section -->\
+    <section id="rujukan" class="py-16 px-6 max-w-5xl mx-auto border-t border-dashed border-white/10 mt-12 reveal">\
+        <h3 class="text-xl font-bold display-font mb-6 text-accent uppercase tracking-widest">Curriculum Documents & Unit 4 References</h3>\
+        <div class="space-y-4 text-xs md:text-sm font-light opacity-80 leading-relaxed">\
+            <p><strong class="text-[var(--text-main)]">[1]</strong> IoT CMS Unit 4 Syllabus: <em>Developing IoT Solutions - Problem Identification, Value Pyramid & Sensor Identification</em> (Total FTF: 16 Hours).</p>\
+            <p><strong class="text-[var(--text-main)]">[2]</strong> Sub-topic 1: <em>Problem Identification & Value Pyramid Concept</em> (Video 8m, Theory/App 70m, Quiz 20m, Exit Ticket 10m, Summary 7m, Concept Proposal 12m).</p>\
+            <p><strong class="text-[var(--text-main)]">[3]</strong> Sub-topic 2: <em>Sensor Identification & Hands-on IoT</em> (Video 8m, Theory/App 70m H5P Hotspot, Quiz 20m, Exit Ticket 10m, Summary 7m, Sensor Checklist 12m).</p>\
+            <p><strong class="text-[var(--text-main)]">[4]</strong> Industrial Internet Consortium (IIC). (2025). <em>Industrial IoT Sensing Architecture and Data Acquisition Framework</em>.</p>\
+        </div>\
+    </section>\
+\
+    <!-- Footer -->\
+    <footer class="py-16 px-6 text-center border-t border-white/10 mt-8 bg-black/50 reveal">\
+        <h2 class="text-2xl md:text-3xl font-bold display-font mb-6 leading-tight max-w-3xl mx-auto">\
+            "Building an IoT solution is not just connecting circuits,<br><span class="text-accent italic">it's defining business value through the right sensors.</span>"\
+        </h2>\
+        <div class="mt-12 text-[10px] uppercase tracking-[0.4em] opacity-50 font-bold">TVET IoT CMS Training Module \'a9 2026</div>\
+    </footer>\
+\
+    <script>\
+        // Scroll Progress Bar\
+        window.onscroll = function() \{\
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;\
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;\
+            document.getElementById("myBar").style.width = ((winScroll / height) * 100) + "%";\
+        \};\
+\
+        function toggleTheme() \{ document.body.classList.toggle('light-mode'); \}\
+\
+        // Custom Toast Function\
+        function showToast(message) \{\
+            const container = document.getElementById('toastContainer');\
+            const toast = document.createElement('div');\
+            toast.className = 'bg-accent text-black px-6 py-3 rounded-xl font-bold text-sm shadow-2xl mb-3 transition-all duration-300 transform translate-y-2';\
+            toast.innerText = message;\
+            container.appendChild(toast);\
+            setTimeout(() => \{\
+                toast.classList.add('opacity-0', '-translate-y-2');\
+                setTimeout(() => toast.remove(), 300);\
+            \}, 3000);\
+        \}\
+\
+        // Drag & Drop\
+        document.addEventListener("DOMContentLoaded", () => \{\
+            document.querySelectorAll('.draggable-bubble').forEach(el => makeDraggable(el, null, true));\
+            loadNotes();\
+        \});\
+\
+        function makeDraggable(elmnt, handle, isBubble = false) \{\
+            var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;\
+            var dragZone = handle || elmnt;\
+            dragZone.onmousedown = dragMouseDown;\
+            dragZone.ontouchstart = dragMouseDown;\
+\
+            function dragMouseDown(e) \{\
+                if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.isContentEditable) return;\
+                e = e || window.event;\
+                pos3 = e.clientX || (e.touches ? e.touches[0].clientX : 0);\
+                pos4 = e.clientY || (e.touches ? e.touches[0].clientY : 0);\
+                document.onmouseup = closeDragElement;\
+                document.ontouchend = closeDragElement;\
+                document.onmousemove = elementDrag;\
+                document.ontouchmove = elementDrag;\
+                elmnt.style.transition = 'none';\
+                elmnt.style.zIndex = "1000";\
+            \}\
+            function elementDrag(e) \{\
+                e = e || window.event;\
+                if(e.type === 'touchmove') e.preventDefault(); \
+                var clientX = e.clientX || (e.touches ? e.touches[0].clientX : pos3);\
+                var clientY = e.clientY || (e.touches ? e.touches[0].clientY : pos4);\
+                pos1 = pos3 - clientX; pos2 = pos4 - clientY; pos3 = clientX; pos4 = clientY;\
+                elmnt.style.top = (elmnt.offsetTop - pos2) + "px";\
+                elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";\
+                elmnt.style.right = 'auto'; elmnt.style.bottom = 'auto'; \
+            \}\
+            function closeDragElement() \{\
+                document.onmouseup = null; document.onmousemove = null; document.ontouchend = null; document.ontouchmove = null;\
+                elmnt.style.zIndex = isBubble ? "90" : "300";\
+                if (!isBubble) saveNotes();\
+            \}\
+        \}\
+\
+        // === STICKY NOTES SYSTEM === //\
+        let stickyCount = 0;\
+        const pastelColors = ['#fef08a', '#fbcfe8', '#bfdbfe', '#bbf7d0', '#f3e8ff', '#ffedd5'];\
+        \
+        function loadNotes() \{\
+            const savedNotes = JSON.parse(localStorage.getItem('iot_unit4_en_notes')) || [];\
+            savedNotes.forEach(noteData => createNoteElement(noteData));\
+            stickyCount = savedNotes.length;\
+        \}\
+\
+        function saveNotes() \{\
+            const notes = document.querySelectorAll('.sticky-note');\
+            const notesData = [];\
+            notes.forEach(note => \{\
+                notesData.push(\{\
+                    id: note.dataset.id, \
+                    top: note.style.top, \
+                    left: note.style.left,\
+                    transform: note.style.transform, \
+                    backgroundColor: note.style.backgroundColor,\
+                    content: note.querySelector('.sticky-note-content').innerHTML,\
+                    isFixed: note.style.position === 'fixed'\
+                \});\
+            \});\
+            localStorage.setItem('iot_unit4_en_notes', JSON.stringify(notesData));\
+        \}\
+\
+        function spawnStickyNote() \{\
+            stickyCount++;\
+            const noteData = \{\
+                id: 'note_' + Date.now(),\
+                backgroundColor: pastelColors[Math.floor(Math.random() * pastelColors.length)],\
+                transform: `rotate($\{(Math.random() * 6) - 3\}deg)`,\
+                top: (window.scrollY + (window.innerHeight / 3) + (stickyCount * 20 % 100)) + 'px',\
+                left: Math.max(50, (window.innerWidth / 2) - 100 + (stickyCount * 20 % 100)) + 'px',\
+                content: 'Instructor Note / Reflection... \uc0\u55357 \u56541 <br><br><span style="font-size:11px; opacity:0.6;">(Notes saved persistently when downloaded offline)</span>',\
+                isFixed: false \
+            \};\
+            createNoteElement(noteData);\
+            saveNotes();\
+        \}\
+\
+        function createNoteElement(data) \{\
+            const note = document.createElement('div');\
+            note.className = 'sticky-note';\
+            note.dataset.id = data.id;\
+            note.style.backgroundColor = data.backgroundColor;\
+            note.style.top = data.top; \
+            note.style.left = data.left; \
+            note.style.transform = data.transform;\
+            note.style.position = data.isFixed ? 'fixed' : 'absolute';\
+            \
+            note.innerHTML = `\
+                <div class="sticky-note-header" title="Drag here">\
+                    <div class="flex items-center gap-2">\
+                        <svg class="w-4 h-4 opacity-50 pointer-events-none text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path></svg>\
+                        <button onclick="togglePinNote(this)" class="text-gray-800 hover:text-black focus:outline-none" title="Pin position">\
+                            <span class="text-xs" style="opacity: $\{data.isFixed ? '0.4' : '1'\};">\uc0\u55357 \u56524 </span>\
+                        </button>\
+                    </div>\
+                    <button class="text-gray-600 hover:text-red-500 font-bold focus:outline-none text-base" onclick="deleteNote(this)">\uc0\u10005 </button>\
+                </div>\
+                <div class="sticky-note-content" contenteditable="true" spellcheck="false" style="color:#000;">$\{data.content\}</div>\
+            `;\
+            \
+            document.body.appendChild(note);\
+            \
+            const contentBox = note.querySelector('.sticky-note-content');\
+            contentBox.addEventListener('input', saveNotes);\
+            contentBox.addEventListener('blur', saveNotes);\
+\
+            makeDraggable(note, note.querySelector('.sticky-note-header'), false);\
+        \}\
+\
+        function togglePinNote(btn) \{\
+            const note = btn.closest('.sticky-note');\
+            const pinIcon = btn.querySelector('span');\
+            const rect = note.getBoundingClientRect();\
+            \
+            if (note.style.position === 'absolute') \{\
+                note.style.position = 'fixed';\
+                note.style.top = rect.top + 'px';\
+                pinIcon.style.opacity = '0.4';\
+            \} else \{\
+                note.style.position = 'absolute';\
+                note.style.top = (rect.top + window.scrollY) + 'px';\
+                pinIcon.style.opacity = '1';\
+            \}\
+            saveNotes();\
+        \}\
+\
+        function deleteNote(btnElement) \{\
+            btnElement.closest('.sticky-note').remove();\
+            saveNotes();\
+        \}\
+\
+        // Quiz Logic\
+        function handleQuiz(quizId, isCorrect, explanationText, btnElement) \{\
+            const feedbackDiv = document.getElementById(quizId + '-feedback');\
+            const titleSpan = document.getElementById(quizId + '-title');\
+            const descSpan = document.getElementById(quizId + '-desc');\
+\
+            btnElement.parentElement.querySelectorAll('button').forEach(btn => btn.classList.remove('selected', 'text-accent-yellow', 'border-accent-yellow'));\
+            btnElement.classList.add('selected', 'text-accent-yellow', 'border-accent-yellow');\
+\
+            feedbackDiv.classList.remove('hidden');\
+            descSpan.innerHTML = explanationText;\
+\
+            if (isCorrect) \{\
+                feedbackDiv.className = 'quiz-answer mt-6 p-6 rounded-xl text-sm neumorphic-inset border-l-4 border-green-500';\
+                titleSpan.innerHTML = '<span class="text-green-500 font-bold text-base block mb-2">Spot on! \uc0\u55356 \u57225 </span>';\
+            \} else \{\
+                feedbackDiv.className = 'quiz-answer mt-6 p-6 rounded-xl text-sm neumorphic-inset border-l-4 border-red-500';\
+                titleSpan.innerHTML = '<span class="text-red-500 font-bold text-base block mb-2">Incorrect \uc0\u55357 \u56481 </span>';\
+            \}\
+        \}\
+\
+        function toggleSimulasi(btn) \{\
+            const content = btn.nextElementSibling;\
+            const icon = btn.querySelector('.icon-arrow');\
+            content.classList.toggle('is-open');\
+            content.classList.contains('is-open') ? icon.classList.add('rotate-180') : icon.classList.remove('rotate-180');\
+        \}\
+\
+        // Chatbot FAQ Logic\
+        const chatWidget = document.getElementById('chatWidget');\
+        const chatBody = document.getElementById('chatBody');\
+        const faqData = \{\
+            'q1': \{ \
+                q: "How to explain the IoT Value Pyramid?", \
+                a: "Use a stair model: Level 1 (Raw Data = Temp reading 85\'b0C), Level 2 (Information = Red Warning Light), Level 3 (Analytics = Bearing Wear Warning within 3 Days), Level 4 (Business Value = Avoiding $50k Downtime)." \
+            \},\
+            'q2': \{ \
+                q: "Hobby vs industrial sensors difference?", \
+                a: "Hobby sensors (e.g. DHT11) use thin plastic cases and noise-vulnerable voltage levels. Industrial sensors (e.g. PT100 RTD) feature IP67/68 ratings, stainless steel probes, and 4-20mA / RS485 Modbus output for noise immunity." \
+            \},\
+            'q3': \{ \
+                q: "Practical activities with limited hardware?", \
+                a: "Utilize **H5P Hotspot Sensor Identification** activities and web simulations. Trainees choose correct sensors on interactive machine diagrams and set up data acquisition parameters virtually." \
+            \},\
+            'q4': \{ \
+                q: "How to prevent AI plagiarism in proposals?", \
+                a: "Require trainees to include an annotated physical Sensor Selection Checklist (12-minute assignment) along with photos/locations of specific workshop motors or breakers." \
+            \}\
+        \};\
+\
+        function toggleChat() \{ chatWidget.classList.toggle('active'); \}\
+        function askFaq(id) \{\
+            appendMessage(faqData[id].q, 'user');\
+            document.getElementById('chatOptions').style.display = 'none';\
+            setTimeout(() => \{\
+                appendMessage(faqData[id].a, 'bot');\
+                document.getElementById('chatOptions').style.display = 'flex'; \
+            \}, 500);\
+        \}\
+        function appendMessage(text, sender) \{\
+            const msgDiv = document.createElement('div');\
+            msgDiv.className = `chat-msg $\{sender === 'user' ? 'user-msg' : 'bot-msg'\}`;\
+            msgDiv.innerHTML = text;\
+            chatBody.appendChild(msgDiv);\
+            chatBody.scrollTop = chatBody.scrollHeight;\
+        \}\
+\
+        // === DOWNLOAD APP SCRIPT (OFFLINE MODE) === //\
+        function downloadApp() \{\
+            const htmlContent = '<!DOCTYPE html>\\n' + document.documentElement.outerHTML;\
+            const blob = new Blob([htmlContent], \{ type: 'text/html' \});\
+            const downloadLink = document.createElement('a');\
+            downloadLink.href = URL.createObjectURL(blob);\
+            downloadLink.download = 'Playbook_Interactive_IoT_Unit4_EN.html';\
+            document.body.appendChild(downloadLink); \
+            downloadLink.click(); \
+            document.body.removeChild(downloadLink); \
+            URL.revokeObjectURL(downloadLink.href);\
+            \
+            showToast('IoT Unit 4 Playbook is downloading along with saved notes!');\
+        \}\
+\
+        // === GENERATOR SIMULATOR FOR UNIT 4 === //\
+        function generatePairing() \{\
+            const topic = document.getElementById('topicInput').value.trim();\
+            const domain = document.getElementById('domainSelect').value;\
+            if (!topic) return showToast('Please enter a manufacturing issue or monitoring system topic.');\
+\
+            document.getElementById('aiError').classList.add('hidden');\
+            document.getElementById('aiOutput').classList.add('hidden');\
+            document.getElementById('aiLoading').classList.remove('hidden');\
+            document.getElementById('btnGenerate').disabled = true;\
+\
+            setTimeout(() => \{\
+                let cleanHtml = `\
+                    <h3>\uc0\u55357 \u56524  IoT Concept Proposal Draft</h3>\
+                    <p><strong>Manufacturing Issue / Monitoring Target:</strong> $\{topic\}</p>\
+                    <p><strong>Module Focus:</strong> $\{domain\}</p>\
+                    \
+                    <div style="border-left: 3px solid var(--accent-orange); padding-left: 1rem; margin: 1.5rem 0;">\
+                        <p><strong>Primary Objective:</strong> Transform physical failure points on <em>"$\{topic\}"</em> into real-time monitoring alerts based on Level 3 (Predictive Insights) of the IoT Value Pyramid.</p>\
+                    </div>\
+\
+                    <h3>\uc0\u55357 \u56522  IoT Value Pyramid Mapping</h3>\
+                    <ul>\
+                        <li><strong>Level 1 (Raw Data):</strong> Parameter acquisition via core sensor probes (Temperature, Vibration, Flow).</li>\
+                        <li><strong>Level 2 (Monitoring):</strong> Real-time dashboard displaying Green/Yellow/Red status for <em>"$\{topic\}"</em>.</li>\
+                        <li><strong>Level 3 (Predictive Analytics):</strong> Trend tracking to issue maintenance alerts 48 hours prior to breakdown.</li>\
+                        <li><strong>Level 4 (Business Value/ROI):</strong> Preventing line downtime losses and saving component replacement costs.</li>\
+                    </ul>\
+\
+                    <h3>\uc0\u55357 \u56523  Industrial Sensor Selection Checklist (12-Min Assignment)</h3>\
+                    <ul>\
+                        <li><strong>[1] Physical Parameter:</strong> Detect temperature/vibration/flow anomalies on <em>"$\{topic\}"</em>.</li>\
+                        <li><strong>[2] Environmental Protection:</strong> Enclosure rating IP67/IP68 resistant to factory moisture and dust.</li>\
+                        <li><strong>[3] Signal Protocol:</strong> Signal interface conversion to 4-20mA Current Loop or RS485 Modbus RTU for IoT Gateway.</li>\
+                        <li><strong>[4] Power Supply Stability:</strong> Industrial operating voltage 12V-24V DC with surge protection.</li>\
+                    </ul>\
+\
+                    <h3>\uc0\u11088  Concept Proposal Evaluation Rubric</h3>\
+                    <ul>\
+                        <li><strong>Plant Problem Identification Accuracy (30%):</strong> Ability to map physical downtime to clear IoT goals.</li>\
+                        <li><strong>Sensor & Protocol Justification (40%):</strong> Completeness of industrial sensor selection matrix.</li>\
+                        <li><strong>Checklist & Proposal Quality (30%):</strong> Practical proposal structure ready for workshop deployment.</li>\
+                    </ul>\
+                `;\
+                document.getElementById('aiOutputContent').innerHTML = cleanHtml;\
+                document.getElementById('aiLoading').classList.add('hidden');\
+                document.getElementById('aiOutput').classList.remove('hidden');\
+                document.getElementById('btnGenerate').disabled = false;\
+            \}, 1500);\
+        \}\
+\
+        function copyAIOutput() \{\
+            const content = document.getElementById('aiOutputContent').innerText;\
+            if (!content.trim()) return;\
+            const temp = document.createElement('textarea'); temp.value = content; document.body.appendChild(temp); temp.select(); document.execCommand('copy'); document.body.removeChild(temp);\
+            const btn = document.getElementById('copyBtn'); const ori = btn.innerHTML;\
+            btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg><span>Link Copied!</span>`;\
+            setTimeout(() => \{ btn.innerHTML = ori; \}, 2500);\
+        \}\
+\
+        document.addEventListener("DOMContentLoaded", () => \{\
+            const navLinks = document.querySelectorAll('.nav-link');\
+            const sections = document.querySelectorAll('section[id], header[id]');\
+\
+            function setActiveNav(targetLink) \{\
+                navLinks.forEach(link => link.classList.remove('active'));\
+                if (targetLink) \{\
+                    targetLink.classList.add('active');\
+                \}\
+            \}\
+\
+            // Click Handler for immediate color feedback\
+            navLinks.forEach(link => \{\
+                link.addEventListener('click', function() \{\
+                    setActiveNav(this);\
+                \});\
+            \});\
+\
+            // ScrollSpy Handler to highlight shortcut button corresponding to active section\
+            window.addEventListener('scroll', () => \{\
+                let currentSectionId = '';\
+                const scrollPos = window.scrollY + 180;\
+\
+                sections.forEach(sec => \{\
+                    const top = sec.offsetTop;\
+                    const height = sec.offsetHeight;\
+                    if (scrollPos >= top && scrollPos < top + height) \{\
+                        currentSectionId = sec.getAttribute('id');\
+                    \}\
+                \});\
+\
+                if (currentSectionId) \{\
+                    navLinks.forEach(link => \{\
+                        if (link.getAttribute('href') === '#' + currentSectionId) \{\
+                            setActiveNav(link);\
+                        \}\
+                    \});\
+                \}\
+            \});\
+        \});\
+        \
+        const observerOptions = \{ threshold: 0.15 \};\
+        const observer = new IntersectionObserver((entries) => \{ entries.forEach(entry => \{ if (entry.isIntersecting) \{ entry.target.classList.add('active'); \}\}); \}, observerOptions);\
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));\
+    </script>\
+</body>\
+</html>}
